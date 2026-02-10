@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОНО ТЕБЕ НАДО</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset и базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #000;
+            background: #fff;
+            min-height: 100vh;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Навигация */
+        nav {
+            padding: 30px 0;
+            border-bottom: 1px solid #000;
+            margin-bottom: 60px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            transition: opacity 0.2s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+        
+        /* Основной заголовок - стиль из Image.png */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 100px;
+        }
+        
+        .main-title {
+            font-size: 120px;
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+        
+        .main-title span {
+            display: block;
+        }
+        
+        /* Контакты вверху */
+        .top-contacts {
+            text-align: right;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #666;
+        }
+        
+        .top-contacts p {
+            margin-bottom: 5px;
+        }
+        
+        /* Подзаголовок */
+        .subtitle {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 80px;
+            max-width: 500px;
+            line-height: 1.3;
+        }
+        
+        .subtitle span {
+            display: block;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+        
+        /* Лоты */
+        .lots-section {
+            margin-bottom: 120px;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .lots-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        
+        .lot {
+            border-top: 1px solid #000;
+            padding-top: 20px;
+        }
+        
+        .lot h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            text-transform: uppercase;
+        }
+        
+        .lot-description {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .lot-link {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #000;
+            text-decoration: none;
+            border-bottom: 1px solid #000;
+            padding-bottom: 2px;
+            transition: opacity 0.2s;
+        }
+        
+        .lot-link:hover {
+            opacity: 0.6;
+        }
+        
+        /* Разделительная линия */
+        .divider {
+            height: 1px;
+            background: #000;
+            margin: 80px 0;
+        }
+        
+        /* Об аукционе */
+        .about-section {
+            margin-bottom: 120px;
+        }
+        
+        .about-text {
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 800px;
+        }
+        
+        .about-text p {
+            margin-bottom: 25px;
+        }
+        
+        /* Контакты внизу */
+        .footer-contacts {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 60px;
+        }
+        
+        .footer-contacts p {
+            margin-bottom: 8px;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            .main-title {
+                font-size: 90px;
+            }
+            
+            .lots-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .main-header {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .main-title {
+                font-size: 70px;
+            }
+            
+            .top-contacts {
+                text-align: left;
+            }
+            
+            .lots-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .subtitle {
+                font-size: 20px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 50px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+        }
+        
+        /* Утилитарные классы */
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .mb-30 {
+            margin-bottom: 30px;
+        }
+        
+        .mb-40 {
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигация -->
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">главная</a></li>
+                <li><a href="#lots">посмотреть лоты</a></li>
+                <li><a href="#about">об аукционе</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Главный заголовок -->
+        <header class="main-header">
+            <div class="main-title">
+                <span>ОНО</span>
+                <span>ТЕБЕ</span>
+                <span>НАДО</span>
+            </div>
+            
+            <div class="top-contacts">
+                <p>+7 (999) 555 5555</p>
+                <p>info@sobaka.ge</p>
+                <p>наб. Принсенграхт 263-265,</p>
+                <p>Амстердам</p>
+            </div>
+        </header>
+        
+        <!-- Подзаголовок -->
+        <div class="subtitle">
+            АУКЦИОН ВЕЩЕЙ, В КОТОРЫЕ НИКТО НЕ ВЕРИЛ
+            <span>СДЕЛАТЬ СТАВКУ</span>
+        </div>
+        
+        <!-- Разделитель -->
+        <div class="divider"></div>
+        
+        <!-- Лоты -->
+        <section class="lots-section" id="lots">
+            <h2 class="section-title">Лоты</h2>
+            
+            <div class="lots-grid">
+                <!-- Лот 1 -->
+                <div class="lot">
+                    <h3>Фильм режиссера, который бросил киношколу</h3>
+                    <p class="lot-description">Не просто бросил, а ушел с первой лекции. Какой была бы ваша ставка, если бы вы знали, что режиссёр — Петр Томас Андреевич?</p>
+                    <a href="#" class="lot-link">посмотреть больше</a>
+                </div>
+                
+                <!-- Лот 2 -->
+                <div class="lot">
+                    <h3>Книга где описан один скучный день из жизни рекламного агента</h3>
+                    <p class="lot-description">Объёмом почти в тысячу страниц. Иногда без знаков препинания и с переходами, но дореволюционная. В ней рассказывается о личности, размышляющей о 15 июня 1904 года и об истории литературных книг, античных романов.</p>
+                    <a href="#" class="lot-link">посмотреть больше</a>
+                </div>
+                
+                <!-- Лот 3 -->
+                <div class="lot">
+                    <h3>Картина, которую повторит даже 5-летний сын маминой подруги</h3>
+                    <p class="lot-description">Ну действительно, там же только кружочки, а после этого что-то вроде инфузории-туфельки. Кто на такое поставит больше 1000 рублей?</p>
+                    <a href="#" class="lot-link">посмотреть больше</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Разделитель -->
+        <div class="divider"></div>
+        
+        <!-- Об аукционе -->
+        <section class="about-section" id="about">
+            <h2 class="section-title">Об аукционе</h2>
+            
+            <div class="about-text">
+                <p>Здесь вы не встретите очередное пафосное собрание невероятно дорогого антиквариата. Наши лоты вообще не должны были попасть ни на один аукцион. Потому что кому нужен дневник девочки-подростка или картина, которую может нарисовать даже ребёнок? Кому нужны все эти странные вещи, созданные любителями?</p>
+                
+                <p>Слишком сложные или, наоборот, слишком простые. Опережающие своё время. В пух и прах растерзанные критиками. Неприятные и непонятные. Когда-то они казались просто неудачными. Но, несмотря на критику, кажущуюся простоту или сложность, сейчас без этих лотов невозможно представить современную культуру. Когда в эти вещи не верил никто, продолжали верить их создатели. И сейчас эти лоты стали культовыми.</p>
+            </div>
+        </section>
+        
+        <!-- Разделитель -->
+        <div class="divider"></div>
+        
+        <!-- Контакты внизу -->
+        <footer class="footer-contacts">
+            <p>+7 (999) 555 5555</p>
+            <p>info@sobaka.ge</p>
+            <p>наб. Принсенграхт 263-265, Амстердам</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Скрипт для плавной прокрутки
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Скрипт для кнопки "Сделать ставку"
+        document.querySelector('.subtitle span').addEventListener('click', function() {
+            alert('Система ставок будет доступна в ближайшее время');
+        });
+        
+        // Скрипт для ссылок "посмотреть больше"
+        document.querySelectorAll('.lot-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const lotTitle = this.parentElement.querySelector('h3').textContent;
+                alert(`Подробная информация о лоте:\n\n"${lotTitle}"\n\nСтраница в разработке`);
+            });
+        });
+    </script>
+</body>
+</html>
